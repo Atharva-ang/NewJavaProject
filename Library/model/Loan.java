@@ -30,7 +30,7 @@ public class Loan extends BaseEntity{
         return returnDate;
     }
 
-    public Instant setReturnDate(Instant, returnDate){
+    public void setReturnDate(Instant returnDate){
         this.returnDate = returnDate;
         touch();
     }
