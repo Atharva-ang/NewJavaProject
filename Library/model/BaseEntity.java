@@ -1,28 +1,35 @@
 package model;
 
 import java.time.Instant;
-import java.util.UUID;
 
 public abstract class BaseEntity {
-    protected String id;
-    protected Instant createdAt;
-    protected Instant updatedAt;
+    private Long id;
+    private Instant createdAt;
+    private Instant updatedAt;
+
+    public BaseEntity() {
+        this.createdAt = Instant.now();
+        this.updatedAt = Instant.now();
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public Instant getCreatedAt() {
         return createdAt;
     }
+
     public Instant getUpdatedAt() {
         return updatedAt;
     }
-    public String getId() {
-        return id;
-    }
-    protected BaseEntity() {
-        this.id = UUID.randomUUID().toString();
-        this.createdAt = Instant.now();
-        this.updatedAt = Instant.now();
-    }
-    public void touch(){
+
+    // Call this whenever an entity is modified
+    protected void touch() {
         this.updatedAt = Instant.now();
     }
 }

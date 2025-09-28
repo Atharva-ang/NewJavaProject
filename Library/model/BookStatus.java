@@ -1,5 +1,5 @@
 package model;
 
 public enum BookStatus {
-    AVAILABLE, BORROWED, RESERVED, LOST, MAINTAINENCE
+    AVAILABLE, BORROWED, RESERVED, LOST
 }
