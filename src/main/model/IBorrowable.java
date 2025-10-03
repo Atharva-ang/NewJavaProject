@@ -1,4 +1,4 @@
-package model;
+package main.model;
 
 public interface IBorrowable {
     void borrowCopy(BookCopy bookCopy); // <--- Parameter is BookCopy

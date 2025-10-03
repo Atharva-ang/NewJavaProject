@@ -1,8 +1,8 @@
-// In package: com.yourname.library.service
-package service;
+// In package: com.yourname.library.main.service
+package main.service;
 
-import model.Book;
-import repository.BookRepository;
+import main.model.Book;
+import main.repository.BookRepository;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -20,7 +20,7 @@ public class SearchService {
      * @return A list of matching books.
      */
     public List<Book> searchByTitle(String titleQuery) {
-        // Step 1: Get all the books from the repository.
+        // Step 1: Get all the books from the main.repository.
         return bookRepository.findAll()
                 .stream() // Step 2: Create a "stream" of books to process.
                 .filter(book -> book.getTitle().toLowerCase().contains(titleQuery.toLowerCase())) // Step 3: Filter the stream.

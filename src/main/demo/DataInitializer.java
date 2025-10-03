@@ -1,11 +1,11 @@
-package demo;
+package main.demo;
 
-import model.Book;
-import model.BookCopy;
-import model.Patron;
-import repository.BookCopyRepository;
-import repository.BookRepository;
-import repository.PatronRepository;
+import main.model.Book;
+import main.model.BookCopy;
+import main.model.Patron;
+import main.repository.BookCopyRepository;
+import main.repository.BookRepository;
+import main.repository.PatronRepository;
 
 public class DataInitializer {
     public static void loadInitialData(BookRepository bookRepository, BookCopyRepository bookCopyRepository,  PatronRepository patronRepository) {

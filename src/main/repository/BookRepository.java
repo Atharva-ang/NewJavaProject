@@ -1,7 +1,7 @@
-// In package: com.yourname.library.repository
-package repository;
+// In package: com.yourname.library.main.repository
+package main.repository;
 
-import model.Book;
+import main.model.Book;
 
 import java.util.Collection;
 import java.util.Optional;

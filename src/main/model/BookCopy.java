@@ -1,4 +1,4 @@
-package model;
+package main.model;
 
 public class BookCopy extends BaseEntity {
     private final Book book; // Reference to the actual Book object

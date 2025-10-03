@@ -1,9 +1,14 @@
-// In package: com.yourname.library.repository
-package repository;
+// In package: com.yourname.library.main.repository
+package main.repository;
 
-import model.BookCopy;
+import main.model.BookCopy;
+
+import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.Collectors;
+
+
 
 public class BookCopyRepository {
     // Barcode is the unique key for a physical copy
@@ -17,5 +22,9 @@ public class BookCopyRepository {
 
     public Optional<BookCopy> findByBarcode(String barcode) {
         return Optional.ofNullable(copies.get(barcode));
+    }
+
+    public List<BookCopy> findByBookId(Long  bookId) {
+        return copies.values().stream().filter(copy -> copy.getBook().getId().equals(bookId)).collect(Collectors.toList());
     }
 }

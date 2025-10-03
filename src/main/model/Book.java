@@ -1,4 +1,4 @@
-package model;
+package main.model;
 
 public class Book extends BaseEntity {
     private final String title;

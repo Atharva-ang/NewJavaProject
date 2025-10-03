@@ -1,7 +1,9 @@
-package repository;
+package main.repository;
 
-import model.Loan;
+import main.model.Loan;
 
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -37,4 +39,7 @@ public class LoanRepository {
                 .collect(Collectors.toList());
     }
 
+    public List<Loan> findAll() {
+        return new ArrayList<>(loanMap.values());
+    }
 }

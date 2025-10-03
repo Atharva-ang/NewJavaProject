@@ -1,7 +1,7 @@
-// In package: com.yourname.library.repository
-package repository;
+// In package: com.yourname.library.main.repository
+package main.repository;
 
-import model.Patron;
+import main.model.Patron;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
