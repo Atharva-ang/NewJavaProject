@@ -3,8 +3,11 @@ package main.model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class Patron extends User implements IBorrowable {
+    private static final Logger logger = LoggerFactory.getLogger(Patron.class);
     private final String membershipId;
     private final int maxAllowed;
     private final List<String> borrowHistory = new ArrayList<>();
@@ -16,18 +19,20 @@ public class Patron extends User implements IBorrowable {
     }
 
     @Override
-    public synchronized void borrowCopy(BookCopy bookCopy) {
+    public synchronized boolean borrowCopy(BookCopy bookCopy) {
         if (getBorrowedCopies().size() >= maxAllowed) {
-            System.out.println("BORROW FAILED: Patron '" + getName() + "' has reached the borrow limit of " + maxAllowed + ".");
-            return;
+            logger.error("BORROW FAILED: Patron '" + getName() + "' has reached the borrow limit of " + maxAllowed + ".");
+            return false;
         }
         if (bookCopy.getStatus() == BookStatus.AVAILABLE) {
             bookCopy.markBorrowed();
             addBorrowedCopy(bookCopy);
             this.borrowHistory.add(bookCopy.getBarcode()); // Use barcode for history
-            System.out.println("BORROW SUCCESS: Patron '" + getName() + "' borrowed '" + bookCopy.getBook().getTitle() + "'.");
+            logger.info("BORROW SUCCESS: Patron '" + getName() + "' borrowed '" + bookCopy.getBook().getTitle() + "'.");
+            return true;
         } else {
-            System.out.println("BORROW FAILED: Copy of '" + bookCopy.getBook().getTitle() + "' is not available.");
+            logger.error("BORROW FAILED: Copy of '" + bookCopy.getBook().getTitle() + "' is not available.");
+            return false;
         }
     }
 
@@ -36,9 +41,9 @@ public class Patron extends User implements IBorrowable {
         if (getBorrowedCopies().contains(bookCopy)) {
             bookCopy.markReturned();
             removeBorrowedCopy(bookCopy);
-            System.out.println("RETURN SUCCESS: Patron '" + getName() + "' returned '" + bookCopy.getBook().getTitle() + "'.");
+            logger.info("RETURN SUCCESS: Patron '" + getName() + "' returned '" + bookCopy.getBook().getTitle() + "'.");
         } else {
-            System.out.println("RETURN FAILED: Patron '" + getName() + "' did not borrow this copy.");
+            logger.error("RETURN FAILED: Patron '" + getName() + "' did not borrow this copy.");
         }
     }
 

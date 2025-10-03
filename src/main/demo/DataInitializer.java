@@ -6,10 +6,13 @@ import main.model.Patron;
 import main.repository.BookCopyRepository;
 import main.repository.BookRepository;
 import main.repository.PatronRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class DataInitializer {
+    public static final Logger logger = LoggerFactory.getLogger(DataInitializer.class);
     public static void loadInitialData(BookRepository bookRepository, BookCopyRepository bookCopyRepository,  PatronRepository patronRepository) {
-        System.out.println("Loading Book Data...");
+        logger.info("Loading Book Data...");
 
         Book book1 = new Book("The Hobbit", "J.R.R. Tolkien", "978-0-345-33968-3");
         Book book2 = new Book("Dune", "Frank Herbert", "978-0-441-01359-3");
@@ -31,7 +34,7 @@ public class DataInitializer {
         patronRepository.save(patron2);
         patronRepository.save(patron3);
 
-        System.out.println("Book Data Load Complete");
+        logger.info("Book Data Load Complete");
 
     }
 }

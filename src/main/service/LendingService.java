@@ -40,10 +40,13 @@ public class LendingService implements Subject {
                 .orElseThrow(() -> new NotFoundException("Book copy with barcode " + bookBarcode + " not found."));
 
         synchronized (bookCopy) {
-            patron.borrowCopy(bookCopy);
-            Loan loan = new Loan(patron.getId(), bookCopy.getBarcode(), Instant.now());
-            loanRepository.save(loan);
-            logger.info("LOG: Created new loan record for Patron " + patron.getId());
+            boolean success = patron.borrowCopy(bookCopy);
+            if (success) {
+                Loan loan = new Loan(patron.getId(), bookCopy.getBarcode(), Instant.now());
+                loanRepository.save(loan);
+                logger.info("LOG: Created new loan record for Patron " + patron.getId());
+            }
+
         }
     }
 
